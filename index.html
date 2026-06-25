@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Flip 7 Deluxe - Digital Tabletop</title>
+  
+  <!-- Tailwind CSS & Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#006a61",
+            "on-primary": "#ffffff",
+            "primary-container": "#2eb5a7",
+            "on-primary-container": "#00413b",
+            "primary-fixed": "#7cf7e7",
+            background: "#fefae7",
+            "on-surface": "#1d1c11",
+            "on-surface-variant": "#3d4947",
+            secondary: "#9c4400",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#fe8438",
+            "on-secondary-container": "#652a00",
+            "secondary-fixed": "#ffdbca",
+            tertiary: "#bb152c",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#ff797a",
+            "on-tertiary-container": "#780015",
+            "surface-container-low": "#f8f4e1",
+            "surface-container": "#f2eedb",
+            "surface-container-high": "#ece8d6",
+            "surface-container-highest": "#e7e3d0",
+            outline: "#6c7a77",
+            "outline-variant": "#bcc9c6",
+            error: "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            display: ["Bricolage Grotesque", "sans-serif"],
+            card: ["Bricolage Grotesque", "sans-serif"],
+            body: ["Work Sans", "sans-serif"],
+            label: ["Space Grotesk", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Work+Sans:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Custom Stylesheet -->
+  <link href="style.css" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface font-body h-screen flex flex-col overflow-hidden select-none">
+
+  <!-- Top App Navigation Bar -->
+  <header class="flex justify-between items-center px-6 h-16 w-full z-50 bg-primary shadow-md sticky top-0">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-surface text-3xl">style</span>
+      <h1 class="font-display text-2xl text-surface tracking-tighter uppercase font-extrabold">Flip 7 Deluxe</h1>
+    </div>
+    
+    <!-- Navigation Options (Visible only when in active game) -->
+    <div class="hidden md:flex items-center gap-6" id="nav-actions">
+      <button onclick="Game.switchView('table')" class="text-primary-fixed font-bold border-b-2 border-primary-fixed pb-0.5 font-label text-xs uppercase tracking-wider">Play Table</button>
+      <button onclick="Game.switchView('leaderboard')" class="text-on-primary/80 font-medium hover:text-on-primary transition-colors font-label text-xs uppercase tracking-wider">Leaderboard & History</button>
+      <button onclick="openRulesModal()" class="text-on-primary/80 font-medium hover:text-on-primary transition-colors font-label text-xs uppercase tracking-wider">Rules</button>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button onclick="openRulesModal()" class="text-on-primary p-2 rounded-full hover:bg-white/10 active:scale-95 transition-transform" title="Rules">
+        <span class="material-symbols-outlined text-[22px]">help</span>
+      </button>
+      <button onclick="location.reload()" class="text-on-primary p-2 rounded-full hover:bg-white/10 active:scale-95 transition-transform" title="Reset Game">
+        <span class="material-symbols-outlined text-[22px]">restart_alt</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- View 1: Lobby Screen (Active by Default) -->
+  <div class="view-pane active flex-1 overflow-y-auto flex flex-col items-center justify-center p-6 md:p-12" id="view-lobby">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white/60 backdrop-blur-md p-8 rounded-3xl border-2 border-outline-variant shadow-xl">
+      
+      <!-- Left Column: Enter Game Details -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-label font-bold text-secondary">Press Your Luck</span>
+          <h2 class="font-display text-4xl md:text-5xl font-extrabold text-primary leading-tight mt-1">FLIP 7 DIGITAL</h2>
+          <p class="text-on-surface-variant text-sm mt-2">Welcome to the premium digital tabletop adaptation of Flip 7. Flip number cards, collect multipliers, use special abilities, and avoid duplicates!</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block font-label text-xs font-bold text-on-surface-variant uppercase mb-2">Player Name</label>
+            <input type="text" id="player-name-input" value="Player One" class="w-full border-2 border-outline-variant bg-surface-container px-4 py-3 rounded-xl focus:border-primary focus:ring-0 font-bold transition-all text-on-surface" placeholder="Your Name"/>
+          </div>
+          
+          <div>
+            <span class="block font-label text-xs font-bold text-on-surface-variant uppercase mb-2">Match Settings</span>
+            <div class="p-3 bg-surface-container rounded-xl flex items-center justify-between border border-outline-variant/60">
+              <span class="text-xs font-semibold">Opponents (AI Bots)</span>
+              <span class="text-xs font-extrabold bg-primary-container text-on-primary-container px-3 py-1 rounded-full">3 Bots</span>
+            </div>
+            <div class="p-3 bg-surface-container rounded-xl flex items-center justify-between border border-outline-variant/60 mt-2">
+              <span class="text-xs font-semibold">Target Score</span>
+              <span class="text-xs font-extrabold bg-secondary text-on-secondary px-3 py-1 rounded-full">200 Points</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="startNewGameFromLobby()" class="w-full py-4 text-center rounded-2xl font-label text-md uppercase font-bold pressable-btn pressable-btn-primary tracking-wider">
+          JOIN MATCH TABLE
+        </button>
+      </div>
+
+      <!-- Right Column: Card Legends / Rules Summary -->
+      <div class="lg:col-span-7 bg-surface-container rounded-3xl p-6 border border-outline-variant/80 flex flex-col gap-5">
+        <h3 class="font-display text-xl font-bold text-primary">CARD DISTRIBUTION</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Card type 1 -->
+          <div class="p-3 bg-white rounded-xl flex items-center gap-3 border border-outline-variant/40">
+            <div class="w-10 h-14 bg-primary-container/20 rounded-md border border-primary flex items-center justify-center font-display font-extrabold text-primary">7</div>
+            <div class="flex-1">
+              <p class="text-xs font-bold text-on-surface leading-tight">Numbers (0-12)</p>
+              <p class="text-[10px] text-on-surface-variant">Duplicate cards cause you to BUST. Draw 7 unique to win the round instantly!</p>
+            </div>
+          </div>
+          <!-- Card type 2 -->
+          <div class="p-3 bg-white rounded-xl flex items-center gap-3 border border-outline-variant/40">
+            <div class="w-10 h-14 bg-secondary-fixed rounded-md border border-secondary flex items-center justify-center font-display font-extrabold text-secondary">x2</div>
+            <div class="flex-1">
+              <p class="text-xs font-bold text-on-surface leading-tight">Multipliers & Bonuses</p>
+              <p class="text-[10px] text-on-surface-variant">Multiply your total round sum (e.g. x2, x3) or add flat bonuses (+2, +4) safely.</p>
+            </div>
+          </div>
+          <!-- Card type 3 -->
+          <div class="p-3 bg-white rounded-xl flex items-center gap-3 border border-outline-variant/40">
+            <div class="w-10 h-14 bg-tertiary-container/20 rounded-md border border-tertiary flex items-center justify-center text-lg">🛡️</div>
+            <div class="flex-1">
+              <p class="text-xs font-bold text-on-surface leading-tight">Second Chance</p>
+              <p class="text-[10px] text-on-surface-variant">Saves you from a bust once! Discarded immediately upon use.</p>
+            </div>
+          </div>
+          <!-- Card type 4 -->
+          <div class="p-3 bg-white rounded-xl flex items-center gap-3 border border-outline-variant/40">
+            <div class="w-10 h-14 bg-blue-100 rounded-md border border-action-blue flex items-center justify-center text-lg">❄️</div>
+            <div class="flex-1">
+              <p class="text-xs font-bold text-on-surface leading-tight">Freeze & Flip Three</p>
+              <p class="text-[10px] text-on-surface-variant">Use special actions to force players to draw cards or freeze them to stay.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 bg-primary/10 rounded-xl border border-primary-container text-xs text-primary leading-relaxed">
+          <strong>How to Win:</strong> Be the first player to reach <strong>200 cumulative points</strong> across rounds. During each turn, decide whether to <strong>Flip Card (Hit)</strong> to collect more points or <strong>Stay</strong> to bank them safely!
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- View 2: Main Game Table Screen -->
+  <div class="view-pane flex-1 overflow-hidden hidden" id="view-table">
+    
+    <!-- Sidebar for Other Players (Bots) -->
+    <aside class="hidden lg:flex flex-col w-80 bg-surface-container-high border-r border-outline-variant overflow-y-auto custom-scrollbar" id="sidebar-opponents">
+      <div class="p-4 border-b border-outline-variant bg-surface-container flex items-center justify-between">
+        <h2 class="font-label text-on-surface-variant text-xs uppercase font-bold tracking-wider">Opponents Table (Bots)</h2>
+        <span class="text-[10px] bg-primary text-white px-2 py-0.5 rounded-full font-bold">LIVE STATE</span>
+      </div>
+      <div class="p-4 space-y-4" id="bots-container">
+        <!-- Bots list populated dynamically by game.js -->
+      </div>
+    </aside>
+
+    <!-- Main Game Arena -->
+    <main class="flex-1 relative bg-primary-container/10 p-4 md:p-8 flex flex-col justify-between overflow-hidden">
+      
+      <!-- Top Arena HUD -->
+      <div class="flex justify-between items-center w-full max-w-5xl mx-auto z-10">
+        <!-- Turn Status Indicator -->
+        <div class="px-5 py-2 bg-slate-900 text-primary-fixed rounded-full font-label text-xs border border-primary-fixed/20 shadow-lg flex items-center gap-2" id="active-turn-indicator">
+          <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+          ACTIVE TURN: <span class="text-white font-bold">YOU</span>
+        </div>
+        
+        <!-- Score and Stat HUD -->
+        <div class="flex items-center gap-3">
+          <div class="px-5 py-2 bg-secondary text-on-secondary rounded-full font-label text-xs font-bold shadow-lg flex items-center gap-2">
+            SUM: <span id="current-sum">0</span>
+          </div>
+          <div class="px-5 py-2 bg-primary text-on-primary rounded-full font-label text-xs font-bold shadow-lg flex items-center gap-2">
+            MULT: <span id="current-multiplier">X1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Play Surface Mat -->
+      <div class="flex-1 w-full max-w-5xl mx-auto bg-primary rounded-[36px] shadow-2xl relative flex flex-col items-center justify-center border-[8px] border-primary-fixed/10 my-4 overflow-hidden">
+        
+        <!-- Card play mat grid row -->
+        <div class="flex flex-wrap justify-center gap-4 px-8 py-10 z-10 overflow-y-auto max-h-full custom-scrollbar w-full" id="game-row">
+          <!-- Active Player cards populated dynamically -->
+        </div>
+
+        <!-- Bust Overlay Alert -->
+        <div class="hidden absolute inset-0 glass-overlay flex flex-col items-center justify-center z-40 text-center px-6" id="bust-warning">
+          <div class="bg-surface p-10 rounded-[32px] shadow-2xl border-4 border-error max-w-sm animate-bounce">
+            <h2 class="font-display text-error text-6xl leading-tight mb-2 font-black">BUST!</h2>
+            <p class="font-body text-on-surface-variant font-medium mb-8">You flipped a duplicate card value. Better luck next round!</p>
+            <button class="w-full bg-error text-on-error px-8 py-4 rounded-2xl font-label text-sm pressable-btn pressable-btn-red uppercase font-bold" onclick="Game.endRound()">
+              Proceed to Score
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Turn Logs (For visual tracking on Mobile and Desktop) -->
+      <div class="w-full max-w-5xl mx-auto bg-white/40 border border-outline-variant/60 rounded-2xl p-3 z-10 flex flex-col h-28 mb-2">
+        <h4 class="text-[10px] font-label font-bold text-on-surface-variant uppercase tracking-wider mb-1 border-b border-outline-variant/30 pb-0.5">Game Activity Logs</h4>
+        <div class="flex-1 overflow-y-auto text-xs space-y-1 custom-scrollbar text-on-surface-variant font-mono" id="game-logs">
+          <!-- Filled programmatically -->
+        </div>
+      </div>
+
+      <!-- Mobile controls view (bots minimized at top of screen for reflow) -->
+      <div class="lg:hidden w-full max-w-5xl mx-auto flex items-center justify-between py-1 bg-surface-container rounded-xl px-3 border border-outline-variant mb-2">
+        <span class="text-[10px] font-label font-bold text-on-surface-variant uppercase">Bots status:</span>
+        <div class="flex gap-2">
+          <span class="text-[10px] font-bold">JD: waiting</span>
+          <span class="text-[10px] font-bold">MR: waiting</span>
+          <span class="text-[10px] font-bold">SC: waiting</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Controls Dashboard Footer (Bottom) -->
+    <footer class="bg-surface-container-highest border-t border-outline-variant h-24 flex items-center px-6 lg:px-12 z-40 w-full">
+      <div class="w-full max-w-7xl mx-auto flex items-center justify-between">
+        
+        <!-- Score display -->
+        <div class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-full border-2 border-primary overflow-hidden hidden md:block">
+            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI_CAKnefo83Vp26JERczzE2-L1NZ7GlMm-_Xt4KzAdgaupKVxdlVuNjlj3o3RnlTq8Sk9r0_WopAlYVdRZpiF4DjkAOpWleAUHtZeUrxYuFXrc_HoTUAhxy9_RzRIDyRtRV1yr06OR7ioLyWXrmShd1rtPETipfgj4enM1wCMUVRCEKTCHuD7mgFplIu9MTH2yEpKXZ56g3BTXS5cAgqm484dy7j3vjZPvbwXDeQnbb30uBDg3QqaFtmjM4_baE9cM2eKHKbUUhah"/>
+          </div>
+          <div>
+            <p class="font-label text-[10px] text-on-surface-variant uppercase font-bold tracking-wider leading-tight">Your Cumulative Score</p>
+            <p class="font-display text-xl md:text-2xl text-primary font-extrabold leading-none"><span class="dashboard-score">0</span> <span class="text-xs text-on-surface-variant font-normal">PTS</span></p>
+          </div>
+        </div>
+
+        <!-- Main Buttons -->
+        <div class="flex items-center gap-4 md:gap-8">
+          <button id="btn-hit" onclick="Game.playerHit()" class="bg-primary-container text-on-primary-container px-6 md:px-12 py-3.5 rounded-xl font-label text-sm md:text-md pressable-btn pressable-btn-teal uppercase flex items-center gap-2 font-bold">
+            <span class="material-symbols-outlined text-[20px]">style</span>
+            Flip Card
+          </button>
+          
+          <button id="btn-stay" onclick="Game.playerStay()" class="bg-secondary text-on-secondary px-6 md:px-12 py-3.5 rounded-xl font-label text-sm md:text-md pressable-btn pressable-btn-primary uppercase flex items-center gap-2 font-bold">
+            <span class="material-symbols-outlined text-[20px]">front_hand</span>
+            Stay
+          </button>
+        </div>
+
+        <!-- Specials Box -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2" id="player-specials">
+            <!-- Populated dynamically (specials Inventory) -->
+          </div>
+          <div class="hidden sm:block leading-tight text-right">
+            <p class="font-label text-[9px] text-on-surface-variant font-bold uppercase tracking-wider">Inventory</p>
+            <p class="text-[10px] font-bold text-primary" id="active-special-label">ACTIVE SPECIAL: NONE</p>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  </div>
+
+  <!-- View 3: Round Summary / Game Over Screen -->
+  <div class="view-pane flex-1 flex-col items-center justify-center p-6 md:p-12 overflow-y-auto hidden" id="view-summary">
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" id="confetti-container"></div>
+    
+    <!-- Round Winner Card -->
+    <section class="w-full max-w-4xl flex flex-col items-center mb-8 relative z-10 text-center">
+      <div class="animate-float mb-4">
+        <div class="relative w-40 h-40 rounded-full border-8 border-secondary-container p-1 bg-surface shadow-2xl overflow-hidden" id="summary-winner-avatar">
+          <!-- Avatar of round winner populated dynamically -->
+        </div>
+        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary px-5 py-1.5 rounded-full font-label text-xs shadow-lg whitespace-nowrap font-bold">
+          ROUND WINNER
+        </div>
+      </div>
+      <h1 class="font-display text-3xl md:text-5xl text-primary font-black uppercase mt-4" id="summary-winner-name">PLAYER ONE</h1>
+      <p class="font-display text-lg md:text-xl text-secondary-container font-extrabold mt-1" id="summary-winner-score">Round Score: 45 pts</p>
+    </section>
+
+    <!-- Statistics Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl z-10 mb-8">
+      <div class="bg-surface-container-high p-6 rounded-2xl shadow-md flex flex-col items-center text-center border-t-4 border-primary">
+        <span class="material-symbols-outlined text-primary text-3xl mb-2">trending_up</span>
+        <span class="font-label text-xs text-outline font-bold">HIGHEST CARD</span>
+        <span class="font-display text-4xl font-extrabold text-primary mt-1 animate-pulse" id="stat-highest-card">12</span>
+        <p class="text-xs text-on-surface-variant mt-2 leading-relaxed">The single highest card drawn this round.</p>
+      </div>
+
+      <div class="bg-surface-container-highest p-6 rounded-2xl shadow-md flex flex-col justify-center items-center border border-outline-variant text-center relative overflow-hidden">
+        <span class="font-label text-xs text-on-secondary-container font-bold">ROUND MVP CARD</span>
+        <div class="flex items-center gap-3 my-2 z-10">
+          <div class="w-14 h-20 bg-primary-container rounded-lg flex items-center justify-center text-white font-card font-extrabold text-3xl shadow-md border-2 border-white transform -rotate-12" id="stat-mvp-val">7</div>
+        </div>
+        <p class="text-xs font-bold text-on-surface leading-tight z-10">"The Risk Factor"</p>
+        <p class="text-[10px] text-on-surface-variant mt-1 leading-normal z-10">Card representing the key decision point.</p>
+      </div>
+
+      <div class="bg-tertiary-container/10 p-6 rounded-2xl shadow-md flex flex-col items-center text-center border-t-4 border-tertiary">
+        <span class="material-symbols-outlined text-tertiary text-3xl mb-2">favorite</span>
+        <span class="font-label text-xs text-on-tertiary-container font-bold">REVEALED SECONDS</span>
+        <span class="font-display text-4xl font-extrabold text-tertiary mt-1" id="stat-saves">1</span>
+        <p class="text-xs text-on-tertiary-container/85 mt-2 leading-relaxed">Number of critical bust saves this round.</p>
+      </div>
+    </div>
+
+    <!-- Actions Area -->
+    <section class="flex flex-col sm:flex-row gap-4 w-full max-w-xl z-10">
+      <button id="summary-action-btn" class="flex-1 bg-tertiary text-on-tertiary py-4 rounded-xl font-label text-xs shadow-[0_4px_0_#780015] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-bold uppercase">
+        <!-- Populated dynamically -->
+      </button>
+      <button onclick="Game.switchView('leaderboard')" class="flex-1 bg-surface-container-highest text-primary py-4 rounded-xl font-label text-xs shadow-[0_4px_0_#bcc9c6] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-bold uppercase">
+        <span class="material-symbols-outlined text-[18px]">military_tech</span>
+        Show Hall of Fame
+      </button>
+    </section>
+  </div>
+
+  <!-- View 4: Leaderboard & History Screen -->
+  <div class="view-pane flex-1 overflow-y-auto p-6 md:p-12 hidden" id="view-leaderboard">
+    <div class="w-full max-w-5xl mx-auto flex flex-col gap-6">
+      
+      <!-- Top header section -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant pb-4">
+        <div>
+          <h2 class="font-display text-3xl font-extrabold text-primary uppercase">HALL OF FAME</h2>
+          <p class="text-on-surface-variant text-sm mt-1">Track the leaderboard ranking of the active match and review recent rounds logs.</p>
+        </div>
+        <button onclick="Game.switchView('table')" class="px-5 py-3 rounded-xl font-label text-xs bg-primary text-on-primary font-bold uppercase tracking-wider shadow-md hover:opacity-90 active:scale-95 transition-all flex items-center gap-2">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          Return to Table
+        </button>
+      </div>
+
+      <!-- Bento Grid for stats & table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Leaderboard rankings list (8 Cols) -->
+        <div class="lg:col-span-8 bg-surface-container-low rounded-3xl p-6 border border-outline-variant/80">
+          <h3 class="font-display text-xl font-bold text-secondary mb-4 uppercase">Current Match Rankings</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full border-separate border-spacing-y-2">
+              <thead>
+                <tr class="text-left text-xs font-label uppercase text-on-surface-variant/75">
+                  <th class="px-4 py-2">Rank</th>
+                  <th class="px-4 py-2">Player</th>
+                  <th class="px-4 py-2 text-center">Cumulative Score</th>
+                  <th class="px-4 py-2 text-center">Rounds Won</th>
+                  <th class="px-4 py-2 text-center">Estimated Bust %</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body-rows">
+                <!-- Leaderboard entries populated dynamically by game.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- History Graph Panel (4 Cols) -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+          
+          <!-- Grade panel -->
+          <div class="bg-primary p-6 rounded-3xl text-on-primary shadow-xl relative overflow-hidden flex items-center justify-between">
+            <div class="z-10 flex-1">
+              <h3 class="font-display text-xl font-black mb-1 uppercase text-primary-fixed">Your Rating</h3>
+              <p class="text-xs text-on-primary/95 leading-relaxed">Consistency rating calculated based on staying points and bust occurrences.</p>
+            </div>
+            <div class="w-24 h-24 rounded-full border-8 border-primary-fixed/20 flex items-center justify-center relative flex-shrink-0 z-10">
+              <div class="text-center">
+                <span class="font-display text-3xl font-extrabold block">A+</span>
+                <span class="font-label text-[8px] tracking-widest block uppercase text-primary-fixed">GRADE</span>
+              </div>
+            </div>
+            <!-- Dec decoration -->
+            <div class="absolute -right-6 -bottom-6 opacity-10">
+              <span class="material-symbols-outlined text-[100px]">auto_awesome</span>
+            </div>
+          </div>
+
+          <!-- Recent match rounds log -->
+          <div class="bg-surface-container-highest p-6 rounded-3xl border border-outline-variant/60 flex flex-col flex-1 max-h-80 overflow-hidden">
+            <h3 class="font-display text-lg font-bold text-primary mb-3 uppercase border-b border-outline-variant/30 pb-1">Round-by-Round Log</h3>
+            <div class="flex-1 overflow-y-auto space-y-3 custom-scrollbar pr-1" id="history-rounds-list">
+              <!-- Logs populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TARGET SELECTOR MODAL (Action cards application target) -->
+  <div class="hidden fixed inset-0 glass-overlay z-[100] items-center justify-center p-6" id="target-selector-overlay">
+    <div class="bg-surface border-4 border-primary rounded-3xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex justify-between items-center border-b border-outline-variant/30 pb-2">
+        <h3 class="font-display text-xl font-extrabold text-primary" id="target-selector-title">Select Opponent Target</h3>
+        <button onclick="Game.hideTargetSelector()" class="p-1 rounded-full hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-3 py-2" id="target-selector-list">
+        <!-- Target options populated dynamically -->
+      </div>
+      <button onclick="Game.hideTargetSelector()" class="w-full py-2 bg-surface-container-highest rounded-xl text-xs font-label uppercase font-bold">
+        Cancel Action
+      </button>
+    </div>
+  </div>
+
+  <!-- RULES MODAL -->
+  <div class="hidden fixed inset-0 glass-overlay z-[100] items-center justify-center p-6" id="rules-modal">
+    <div class="bg-surface border-4 border-primary rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl flex flex-col gap-4 max-h-[85vh] overflow-hidden">
+      <div class="flex justify-between items-center border-b border-outline-variant/40 pb-2">
+        <h3 class="font-display text-2xl font-black text-primary uppercase flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-3xl">menu_book</span>
+          Flip 7 Game Rules
+        </h3>
+        <button onclick="closeRulesModal()" class="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-[22px]">close</span>
+        </button>
+      </div>
+      
+      <div class="flex-1 overflow-y-auto pr-2 space-y-4 text-sm text-on-surface-variant leading-relaxed custom-scrollbar">
+        <div>
+          <h4 class="font-bold text-on-surface text-base uppercase font-label">Objective</h4>
+          <p>Score 200 cumulative points before anyone else by drawing number cards while avoiding duplicates. If you draw a duplicate number, you bust and get 0 points for that round!</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-on-surface text-base uppercase font-label">Your Turn Flow</h4>
+          <p>Each turn, you must make a choice:</p>
+          <ul class="list-disc pl-5 mt-1 space-y-1">
+            <li><strong>Flip Card (Hit):</strong> Flip another card from the deck. If it is a number card you do NOT already have, it adds to your board. If it is a duplicate number, you **BUST** (unless you have a Second Chance shield).</li>
+            <li><strong>Stay:</strong> End your round and lock in your points. You can no longer draw cards or play actions this round.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-on-surface text-base uppercase font-label">Special Bonuses</h4>
+          <p><strong>Flip 7 Bonus:</strong> If you collect 7 unique number cards on your board (not counting multipliers or actions), you immediately win the round with a <strong>+15 bonus points</strong> reward, ending the round for everyone!</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-on-surface text-base uppercase font-label">Special Cards</h4>
+          <ul class="list-disc pl-5 mt-1 space-y-1">
+            <li><strong>Multipliers (x2, x3):</strong> Safely multiplies the sum of your number cards. Modifiers stack.</li>
+            <li><strong>Add-ons (+2, +4, +6):</strong> Safely adds points to your round total.</li>
+            <li><strong>Second Chance (🛡️):</strong> Automatically shields you from a bust once.</li>
+            <li><strong>Freeze (❄️):</strong> Can be triggered to freeze an active opponent, forcing them to Stay immediately.</li>
+            <li><strong>Flip Three (⚡):</strong> Can be triggered to force an opponent to immediately flip 3 cards from the deck in a row.</li>
+          </ul>
+        </div>
+      </div>
+      
+      <button onclick="closeRulesModal()" class="w-full py-3 bg-secondary text-on-secondary rounded-xl font-label text-xs uppercase font-bold tracking-wider pressable-btn pressable-btn-primary">
+        GOT IT!
+      </button>
+    </div>
+  </div>
+
+  <!-- Javascript Logic Integration -->
+  <script src="game.js"></script>
+  <script>
+    // Page load setup
+    window.onload = () => {
+      // Clear logs or check state
+      document.getElementById('player-name-input').focus();
+    };
+
+    // Lobby action
+    function startNewGameFromLobby() {
+      const nameVal = document.getElementById('player-name-input').value.trim();
+      Game.initGame(nameVal || 'Player One');
+      
+      // Update header profile display name
+      const dashboardScoreEl = document.querySelector('.dashboard-score');
+      if (dashboardScoreEl) {
+        dashboardScoreEl.parentElement.previousElementSibling.textContent = `${nameVal || 'Player One'}'s Cumulative Score`;
+      }
+      
+      // Navigate to table view
+      Game.switchView('table');
+      // Show navigation action buttons
+      document.getElementById('nav-actions').classList.remove('hidden');
+    }
+
+    // Rules Modal helpers
+    function openRulesModal() {
+      const modal = document.getElementById('rules-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRulesModal() {
+      const modal = document.getElementById('rules-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>

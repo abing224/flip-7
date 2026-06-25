@@ -1,0 +1,304 @@
+/* Style Tokens from DESIGN.md */
+:root {
+  --primary: #006a61;
+  --on-primary: #ffffff;
+  --primary-container: #2eb5a7;
+  --on-primary-container: #00413b;
+  --primary-fixed: #7cf7e7;
+  --primary-fixed-dim: #5ddacb;
+  --on-primary-fixed-variant: #005049;
+  
+  --secondary: #9c4400;
+  --on-secondary: #ffffff;
+  --secondary-container: #fe8438;
+  --on-secondary-container: #652a00;
+  --secondary-fixed: #ffdbca;
+  --secondary-fixed-dim: #ffb68f;
+
+  --tertiary: #bb152c;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #ff797a;
+  --on-tertiary-container: #780015;
+
+  --action-blue: #0284c7;
+  --action-green: #16a34a;
+
+  --background: #fefae7;
+  --on-background: #1d1c11;
+  
+  --surface: #fefae7;
+  --surface-dim: #dedac8;
+  --surface-bright: #fefae7;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f4e1;
+  --surface-container: #f2eedb;
+  --surface-container-high: #ece8d6;
+  --surface-container-highest: #e7e3d0;
+  --on-surface: #1d1c11;
+  --on-surface-variant: #3d4947;
+  --outline: #6c7a77;
+  --outline-variant: #bcc9c6;
+  
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+}
+
+/* Base Fonts & Transitions */
+body {
+  font-family: 'Work Sans', sans-serif;
+  background-color: var(--background);
+  color: var(--on-surface);
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.font-label {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* SPA View Transitions */
+.view-pane {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.view-pane.active {
+  display: flex;
+  opacity: 1;
+}
+
+/* Card Styling */
+.game-card {
+  position: relative;
+  width: 130px;
+  height: 190px;
+  border-radius: 1rem; /* 16px */
+  background: linear-gradient(135deg, #ffffff 0%, var(--surface-container-low) 100%);
+  border: 3px solid var(--on-surface-variant);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .game-card {
+    width: 160px;
+    height: 240px;
+  }
+}
+
+.game-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Notches & Decorative Borders */
+.card-inner-border {
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed rgba(61, 73, 71, 0.2);
+  border-radius: 0.5rem;
+  pointer-events: none;
+}
+
+.card-notch-top {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 14px;
+  background: var(--primary); /* match play mat or container background dynamically */
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+  border: 3px solid var(--on-surface-variant);
+  border-top: 0;
+  z-index: 10;
+}
+
+.card-notch-bottom {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 14px;
+  background: var(--primary); /* match play mat */
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  border: 3px solid var(--on-surface-variant);
+  border-bottom: 0;
+  z-index: 10;
+}
+
+/* Adjust colors of notches when card is on container-low background */
+.bg-surface-container-high .game-card .card-notch-top,
+.bg-surface-container-high .game-card .card-notch-bottom {
+  background: var(--surface-container-high) !important;
+}
+
+.bg-surface-container-low .game-card .card-notch-top,
+.bg-surface-container-low .game-card .card-notch-bottom {
+  background: var(--surface-container-low) !important;
+}
+
+.bg-primary-container\/20 .game-card .card-notch-top,
+.bg-primary-container\/20 .game-card .card-notch-bottom {
+  background: #f1f8f7 !important; /* light teal container */
+}
+
+/* Mini opponent cards (Lobby / Bots sidebar) */
+.mini-card {
+  width: 28px;
+  height: 42px;
+  background: #ffffff;
+  border: 1px solid var(--outline);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.mini-card.bust-card {
+  border-color: var(--tertiary);
+  color: var(--tertiary);
+  background-color: var(--error-container);
+}
+
+.mini-card.modifier-card {
+  border-color: var(--secondary);
+  color: var(--secondary);
+  background-color: var(--secondary-fixed);
+}
+
+/* Card Entry Animation */
+@keyframes card-entry {
+  from {
+    transform: translateY(50px) rotate(5deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-card {
+  animation: card-entry 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Pressable Action Buttons */
+.pressable-btn {
+  transition: all 0.1s ease;
+  cursor: pointer;
+}
+
+.pressable-btn-primary {
+  background-color: var(--secondary-container);
+  color: var(--on-secondary-container);
+  box-shadow: 0 4px 0 #652a00;
+}
+
+.pressable-btn-primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 #652a00;
+}
+
+.pressable-btn-teal {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: 0 4px 0 #00413b;
+}
+
+.pressable-btn-teal:active {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 #00413b;
+}
+
+.pressable-btn-red {
+  background-color: var(--tertiary);
+  color: var(--on-tertiary);
+  box-shadow: 0 4px 0 #780015;
+}
+
+.pressable-btn-red:active {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 #780015;
+}
+
+.pressable-btn-neutral {
+  background-color: var(--surface-container-highest);
+  color: var(--primary);
+  box-shadow: 0 4px 0 var(--outline-variant);
+}
+
+.pressable-btn-neutral:active {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 var(--outline-variant);
+}
+
+/* Floating animation for winners / avatars */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Confetti overlay */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #fe8438;
+  animation: confetti-fall 4s linear infinite;
+  z-index: 5;
+  pointer-events: none;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+/* Custom overlay background blur */
+.glass-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Scrollbar styles */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
+}

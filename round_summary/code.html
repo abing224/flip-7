@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flip 7 Deluxe - Game Over</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Work+Sans:wght@400&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#2eb5a7",
+                        "primary": "#006a61",
+                        "on-primary-fixed": "#00201d",
+                        "primary-fixed": "#7cf7e7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "background": "#fefae7",
+                        "on-surface": "#1d1c11",
+                        "on-primary-container": "#00413b",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-on-surface": "#f5f1de",
+                        "tertiary-container": "#ff797a",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-fixed-variant": "#773200",
+                        "on-secondary-container": "#652a00",
+                        "inverse-primary": "#5ddacb",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-secondary-fixed": "#331200",
+                        "on-tertiary-fixed": "#410007",
+                        "surface-variant": "#e7e3d0",
+                        "surface-container-highest": "#e7e3d0",
+                        "surface-tint": "#006a61",
+                        "outline": "#6c7a77",
+                        "secondary-fixed": "#ffdbca",
+                        "inverse-surface": "#323124",
+                        "secondary-container": "#fe8438",
+                        "surface-dim": "#dedac8",
+                        "secondary-fixed-dim": "#ffb68f",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f8f4e1",
+                        "surface-bright": "#fefae7",
+                        "on-tertiary-container": "#780015",
+                        "primary-fixed-dim": "#5ddacb",
+                        "surface": "#fefae7",
+                        "on-tertiary-fixed-variant": "#92001c",
+                        "tertiary": "#bb152c",
+                        "secondary": "#9c4400",
+                        "outline-variant": "#bcc9c6",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1d1c11",
+                        "tertiary-fixed": "#ffdad8",
+                        "surface-container-high": "#ece8d6",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f2eedb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1200px",
+                        "card-gap": "1rem",
+                        "section-padding": "2rem",
+                        "card-aspect-ratio": "2.5 / 3.5"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Bricolage Grotesque"],
+                        "card-number": ["Bricolage Grotesque"],
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "headline-lg-mobile": ["Bricolage Grotesque"],
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "card-number": ["64px", {"lineHeight": "1", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["14px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        .card-inner-border {
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .card-inner-border::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            pointer-events: none;
+        }
+
+        .decorative-notch {
+            background-color: inherit;
+            width: 40px;
+            height: 20px;
+            border-radius: 0 0 40px 40px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-top: none;
+        }
+
+        .decorative-notch-bottom {
+            background-color: inherit;
+            width: 40px;
+            height: 20px;
+            border-radius: 40px 40px 0 0;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-bottom: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ffdbca;
+            animation: confetti-fall 4s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-6 h-20 w-full z-50 bg-primary dark:bg-on-primary-fixed shadow-md docked full-width top-0">
+<div class="font-display-lg text-display-lg text-surface tracking-tighter uppercase">FLIP 7</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-primary-fixed font-bold border-b-2 border-primary-fixed pb-1" href="#">Summary</a>
+<a class="text-on-primary/80 font-medium hover:bg-primary-container/20 hover:text-on-primary-fixed transition-colors px-3 py-1 rounded" href="#">Table</a>
+<a class="text-on-primary/80 font-medium hover:bg-primary-container/20 hover:text-on-primary-fixed transition-colors px-3 py-1 rounded" href="#">Rules</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-on-primary scale-95 active:scale-90 transition-transform p-2 rounded-full hover:bg-primary-container/20">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+<button class="text-on-primary scale-95 active:scale-90 transition-transform p-2 rounded-full hover:bg-primary-container/20">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Game Over Content -->
+<main class="flex-grow relative flex flex-col items-center justify-center pt-24 pb-32 px-6">
+<!-- Background Animation Effect -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden" id="confetti-container"></div>
+<!-- Winner Podium Section -->
+<section class="w-full max-w-container-max flex flex-col items-center mb-12 relative z-10">
+<div class="animate-float mb-6">
+<div class="relative w-48 h-48 rounded-full border-8 border-secondary-container p-2 bg-surface shadow-2xl overflow-hidden">
+<img class="w-full h-full object-cover rounded-full" data-alt="A portrait of a confident and cheerful gamer avatar with a colorful, stylized 1970s retro vibe. The character has an expressive smile, wearing a vintage-style gaming headset. The background consists of vibrant geometric patterns in teal, orange, and cream, perfectly matching the game's high-energy tabletop aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI_CAKnefo83Vp26JERczzE2-L1NZ7GlMm-_Xt4KzAdgaupKVxdlVuNjlj3o3RnlTq8Sk9r0_WopAlYVdRZpiF4DjkAOpWleAUHtZeUrxYuFXrc_HoTUAhxy9_RzRIDyRtRV1yr06OR7ioLyWXrmShd1rtPETipfgj4enM1wCMUVRCEKTCHuD7mgFplIu9MTH2yEpKXZ56g3BTXS5cAgqm484dy7j3vjZPvbwXDeQnbb30uBDg3QqaFtmjM4_baE9cM2eKHKbUUhah"/>
+</div>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary px-6 py-2 rounded-full font-label-caps text-label-caps shadow-lg whitespace-nowrap">
+                    WINNER
+                </div>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary text-center mb-2">PLAYER ONE</h1>
+<p class="font-headline-lg text-headline-lg text-secondary-container">Total Score: 2,450</p>
+</section>
+<!-- Bento Grid Statistics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-container-max z-10">
+<!-- Statistic Card 1: Highest Flip -->
+<div class="bg-surface-container-high p-8 rounded-xl shadow-md flex flex-col items-center text-center border-t-4 border-primary">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" data-icon="trending_up">trending_up</span>
+<span class="font-label-caps text-label-caps text-outline mb-2">HIGHEST CARD</span>
+<span class="font-display-lg text-display-lg text-primary">12</span>
+<p class="font-body-md text-on-surface-variant mt-2">The ultimate flip achieved in round 4.</p>
+</div>
+<!-- Statistic Card 2: Win Probability (Main Visual) -->
+<div class="md:col-span-1 bg-surface-container-highest p-8 rounded-xl shadow-xl flex flex-col justify-center items-center border-2 border-outline-variant relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[200px]" data-icon="military_tech">military_tech</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-secondary-container mb-4">ROUND MVP</span>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-16 h-24 bg-primary-container rounded-lg flex items-center justify-center text-white font-card-number text-4xl shadow-md transform -rotate-12 border-2 border-white">7</div>
+<div class="w-16 h-24 bg-secondary-container rounded-lg flex items-center justify-center text-white font-card-number text-4xl shadow-md transform rotate-6 border-2 border-white">X2</div>
+</div>
+<p class="font-body-lg text-body-lg text-center font-bold text-on-surface">"The Streak Master"</p>
+<p class="font-body-md text-on-surface-variant text-center">Flipped 8 cards without busting.</p>
+</div>
+<!-- Statistic Card 3: Second Chance Success -->
+<div class="bg-tertiary-container/20 p-8 rounded-xl shadow-md flex flex-col items-center text-center border-t-4 border-tertiary">
+<span class="material-symbols-outlined text-tertiary text-4xl mb-4" data-icon="favorite">favorite</span>
+<span class="font-label-caps text-label-caps text-on-tertiary-container mb-2">REVEALED SECONDS</span>
+<span class="font-display-lg text-display-lg text-tertiary">2</span>
+<p class="font-body-md text-on-tertiary-container mt-2">Critical saves that led to the victory.</p>
+</div>
+</div>
+<!-- Action Area -->
+<section class="mt-16 flex flex-col md:flex-row gap-6 w-full max-w-2xl z-10">
+<button class="flex-1 bg-tertiary text-on-tertiary py-5 rounded-xl font-label-caps text-label-caps shadow-[0_4px_0_#92001c] active:translate-y-1 active:shadow-none transition-all duration-75 flex items-center justify-center gap-3 group">
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-500" data-icon="replay">replay</span>
+                PLAY AGAIN
+            </button>
+<button class="flex-1 bg-surface-container-highest text-primary py-5 rounded-xl font-label-caps text-label-caps shadow-[0_4px_0_#bcc9c6] active:translate-y-1 active:shadow-none transition-all duration-75 flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                RETURN TO LOBBY
+            </button>
+</section>
+</main>
+<!-- Side Nav Bar (Persistent Navigation) -->
+<aside class="fixed left-0 top-20 h-[calc(100vh-5rem)] flex flex-col z-40 w-72 bg-surface-container-high dark:bg-surface-container-lowest border-r-2 border-outline-variant shadow-xl hidden lg:flex">
+<div class="p-6 flex items-center gap-4 border-b border-outline-variant">
+<div class="w-12 h-12 rounded-full bg-primary-container border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up high-resolution photo of a player avatar's face, featuring a joyful expression with sparkling eyes. The lighting is soft and warm, casting a friendly glow. The style is consistent with high-end digital illustration, emphasizing a playful yet premium gaming persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_h0lS6WlM9HorFWSjJ8GnDjOmKWFFU5WIT5MN_eT2gQHbminT2nOXFJ8ek6ZN0UorO8uv-XgOcapztngmBdmhZmWg3jSZdCzw6f-4Wd5z1zq-J9jwlbFD2YNGhSRbGK9d0EPmoGWOIsW-RLC3xW1LYy6hN7VmiLmj8zy2jn1Gv3-Cg1xPahWH89adH6KU5qh1y2LaOIWUXOX7YTNZ0c_BPz_gS4dtzjjfQnWXLdJ_OiQOA_vzvtxzrulq0rC6MXWNqkXqqEgKqrEZ"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Player One</p>
+<p class="text-xs text-outline uppercase font-label-caps">Current Score: 1,240</p>
+</div>
+</div>
+<nav class="flex-grow py-6 flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 mx-2 text-on-surface-variant hover:bg-surface-variant rounded-lg hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-caps text-label-caps">Lobby</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 mx-2 text-on-surface-variant hover:bg-surface-variant rounded-lg hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-label-caps text-label-caps">Leaderboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 mx-2 bg-secondary-container text-on-secondary-container rounded-lg hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-caps text-label-caps">History</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 mx-2 text-on-surface-variant hover:bg-surface-variant rounded-lg hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-caps text-label-caps">Store</span>
+</a>
+</nav>
+<div class="p-4">
+<button class="w-full py-3 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps hover:opacity-90 transition-opacity">
+                INVITE FRIENDS
+            </button>
+</div>
+<div class="p-6 border-t border-outline-variant">
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+</div>
+</aside>
+<!-- Bottom Nav Bar (Mobile View) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 h-24 bg-surface-container-highest dark:bg-inverse-surface rounded-t-xl shadow-[0_-4px_20px_rgba(0,0,0,0.15)] md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 hover:scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="font-label-caps text-[10px] mt-1">Flip Card</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 hover:scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="front_hand">front_hand</span>
+<span class="font-label-caps text-[10px] mt-1">Stay</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary text-on-secondary rounded-full px-8 py-3 mb-2 shadow-[0_4px_0_#652a00] active:translate-y-1 active:shadow-none transition-all duration-75" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-caps text-[10px] mt-1">Special</span>
+</a>
+</nav>
+<!-- Floating Action Button (Only relevant for Home/Dashboard, but kept for design reference in case user navigates back) -->
+<!-- Suppression logic: On Round Summary/Success screens, we prioritize the focal summary over general task FABs. -->
+<script>
+        // Simple confetti generation
+        const container = document.getElementById('confetti-container');
+        const colors = ['#2eb5a7', '#fe8438', '#ff797a', '#ffdbca', '#006a61'];
+        
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                container.appendChild(confetti);
+            }
+        }
+
+        window.onload = () => {
+            createConfetti();
+        };
+
+        // Subtle parallax or hover logic for the podium avatar
+        const avatar = document.querySelector('.animate-float');
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 50;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 50;
+            avatar.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    </script>
+</body></html>

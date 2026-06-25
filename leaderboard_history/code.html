@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flip 7 Deluxe - Leaderboard & History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Work+Sans:wght@400;500&family=Space+Grotesk:wght@700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@100..900&family=Space+Grotesk:wght@100..900&family=Work+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#2eb5a7",
+                    "primary": "#006a61",
+                    "on-primary-fixed": "#00201d",
+                    "primary-fixed": "#7cf7e7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "background": "#fefae7",
+                    "on-surface": "#1d1c11",
+                    "on-primary-container": "#00413b",
+                    "on-primary-fixed-variant": "#005049",
+                    "inverse-on-surface": "#f5f1de",
+                    "tertiary-container": "#ff797a",
+                    "on-surface-variant": "#3d4947",
+                    "on-secondary-fixed-variant": "#773200",
+                    "on-secondary-container": "#652a00",
+                    "inverse-primary": "#5ddacb",
+                    "tertiary-fixed-dim": "#ffb3b1",
+                    "on-secondary-fixed": "#331200",
+                    "on-tertiary-fixed": "#410007",
+                    "surface-variant": "#e7e3d0",
+                    "surface-container-highest": "#e7e3d0",
+                    "surface-tint": "#006a61",
+                    "outline": "#6c7a77",
+                    "secondary-fixed": "#ffdbca",
+                    "inverse-surface": "#323124",
+                    "secondary-container": "#fe8438",
+                    "surface-dim": "#dedac8",
+                    "secondary-fixed-dim": "#ffb68f",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f8f4e1",
+                    "surface-bright": "#fefae7",
+                    "on-tertiary-container": "#780015",
+                    "primary-fixed-dim": "#5ddacb",
+                    "surface": "#fefae7",
+                    "on-tertiary-fixed-variant": "#92001c",
+                    "tertiary": "#bb152c",
+                    "secondary": "#9c4400",
+                    "outline-variant": "#bcc9c6",
+                    "error-container": "#ffdad6",
+                    "on-background": "#1d1c11",
+                    "tertiary-fixed": "#ffdad8",
+                    "surface-container-high": "#ece8d6",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-container": "#f2eedb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "card-gap": "1rem",
+                    "section-padding": "2rem",
+                    "card-aspect-ratio": "2.5 / 3.5"
+            },
+            "fontFamily": {
+                    "display-lg": ["Bricolage Grotesque"],
+                    "card-number": ["Bricolage Grotesque"],
+                    "body-lg": ["Work Sans"],
+                    "body-md": ["Work Sans"],
+                    "headline-lg-mobile": ["Bricolage Grotesque"],
+                    "headline-lg": ["Bricolage Grotesque"],
+                    "label-caps": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "card-number": ["64px", {"lineHeight": "1", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-caps": ["14px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        
+        .card-inner-border {
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            position: absolute;
+            inset: 8px;
+            pointer-events: none;
+            border-radius: 4px;
+        }
+
+        .card-notch {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            background: inherit;
+            border: 2px solid rgba(0, 0, 0, 0.15);
+        }
+        .card-notch-top { top: -10px; border-radius: 0 0 20px 20px; border-top: 0; }
+        .card-notch-bottom { bottom: -10px; border-radius: 20px 20px 0 0; border-bottom: 0; }
+
+        .press-effect:active {
+            transform: translateY(2px);
+            box-shadow: none !important;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .tab-active {
+            position: relative;
+        }
+        .tab-active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: currentColor;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col overflow-x-hidden">
+<!-- TopAppBar - JSON Driven -->
+<header class="flex justify-between items-center px-6 h-20 w-full z-50 fixed top-0 docked full-width bg-primary dark:bg-on-primary-fixed shadow-md">
+<div class="font-display-lg text-display-lg text-surface tracking-tighter uppercase">Flip 7 Deluxe</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-primary/80 font-medium hover:bg-primary-container/20 hover:text-on-primary-fixed transition-colors px-3 py-1 rounded" href="#">Table</a>
+<a class="text-on-primary/80 font-medium hover:bg-primary-container/20 hover:text-on-primary-fixed transition-colors px-3 py-1 rounded" href="#">Rules</a>
+<a class="text-primary-fixed font-bold border-b-2 border-primary-fixed pb-1" href="#">Room: Alpha-9</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-on-primary hover:bg-primary-container/20 p-2 rounded-full transition-colors active:scale-90">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="text-on-primary hover:bg-primary-container/20 p-2 rounded-full transition-colors active:scale-90">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar - JSON Driven (Web Only) -->
+<aside class="fixed left-0 top-20 h-[calc(100vh-5rem)] flex flex-col z-40 hidden md:flex h-full w-72 bg-surface-container-high dark:bg-surface-container-lowest border-r-2 border-outline-variant shadow-xl py-6">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-secondary overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="A stylized portrait of a gaming character with a confident expression, using a vibrant color palette of teal, orange, and deep reds. The style is modern digital illustration with a clean, vector look, matching a 1970s game show aesthetic with modern polish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdsSLq50XCvBmhSLPE6LW1qnmuBcs0FeQTKoOQo0FXenM4AJzZqBYcn49qE6YR7aRH0dNul_SIjyfBhj7CGuK6rupZUOM7W5AuqOElaT5mwr3feojrijArTwhadsN5yraTsNjHg5fYFc_gnU2KcVYJhUN84BRQahEPNg1l5oagerd_i-aezOxQGT7X2vTyaP-CPDL95P3Z34282EliQo9VZfnw5jGOVXP-eTh4APd3Pv9PuevhAV-JNhvNsrwn7zelenES9H8r9MfZ"/>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-primary leading-tight">Player One</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-70">Current Score: 1,240</p>
+</div>
+</div>
+<nav class="flex-grow flex flex-col gap-2">
+<a class="flex items-center gap-4 py-3 px-4 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-caps text-label-caps">Lobby</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-4 bg-secondary-container text-on-secondary-container rounded-lg mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-caps text-label-caps">Leaderboard</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-4 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-caps text-label-caps">History</span>
+</a>
+<a class="flex items-center gap-4 py-3 px-4 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-caps text-label-caps">Store</span>
+</a>
+</nav>
+<div class="mt-auto px-4 flex flex-col gap-4">
+<button class="w-full py-4 bg-secondary text-on-secondary font-label-caps text-label-caps rounded-xl shadow-[0_4px_0_#652a00] hover:translate-y-1 hover:shadow-none transition-all active:scale-95">
+                INVITE FRIENDS
+            </button>
+<a class="flex items-center gap-4 py-3 px-4 text-on-surface-variant hover:bg-surface-variant rounded-lg hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="mt-20 md:ml-72 flex-grow p-6 md:p-10 max-w-[1400px] w-full mx-auto">
+<!-- Header Section with Tabs -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Hall of Fame</h1>
+<p class="text-on-surface-variant max-w-lg">Track the masters of the flip. Compare your performance against the table and legendary players.</p>
+</div>
+<div class="flex gap-2 p-1 bg-surface-container-high rounded-xl">
+<button class="px-6 py-2 rounded-lg font-label-caps text-label-caps transition-all bg-secondary text-on-secondary shadow-md" id="tab-current" onclick="switchTab('current')">
+                    Current Game
+                </button>
+<button class="px-6 py-2 rounded-lg font-label-caps text-label-caps transition-all text-on-surface-variant hover:bg-surface-variant" id="tab-all-time" onclick="switchTab('all-time')">
+                    All-Time
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Leaderboard Table - 8 Columns -->
+<div class="lg:col-span-8 flex flex-col gap-4">
+<div class="bg-surface-container-low rounded-3xl p-1 shadow-inner">
+<div class="overflow-x-auto">
+<table class="w-full border-separate border-spacing-y-2 px-4">
+<thead>
+<tr class="text-left">
+<th class="px-4 py-4 font-label-caps text-label-caps text-on-surface-variant opacity-60">Rank</th>
+<th class="px-4 py-4 font-label-caps text-label-caps text-on-surface-variant opacity-60">Player</th>
+<th class="px-4 py-4 font-label-caps text-label-caps text-on-surface-variant opacity-60 text-center">Score</th>
+<th class="px-4 py-4 font-label-caps text-label-caps text-on-surface-variant opacity-60 text-center">Wins</th>
+<th class="px-4 py-4 font-label-caps text-label-caps text-on-surface-variant opacity-60 text-center">Bust %</th>
+</tr>
+</thead>
+<tbody id="leaderboard-body">
+<!-- Row 1 (You) -->
+<tr class="bg-primary-container/10 group hover:scale-[1.01] transition-transform">
+<td class="px-4 py-5 rounded-l-2xl font-card-number text-2xl text-primary">01</td>
+<td class="px-4 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-white flex items-center justify-center font-bold text-primary">P1</div>
+<span class="font-bold text-lg">Player One (You)</span>
+</div>
+</td>
+<td class="px-4 py-5 text-center font-bold text-primary">1,240</td>
+<td class="px-4 py-5 text-center">14</td>
+<td class="px-4 py-5 rounded-r-2xl text-center">
+<div class="flex flex-col items-center">
+<span class="text-tertiary font-bold">12%</span>
+<div class="w-16 h-1.5 bg-surface-variant rounded-full mt-1">
+<div class="bg-tertiary h-full rounded-full" style="width: 12%"></div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-white/50 hover:bg-white transition-colors">
+<td class="px-4 py-5 rounded-l-2xl font-card-number text-2xl text-on-surface-variant/40">02</td>
+<td class="px-4 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-2 border-outline bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a retro-future card player with goggles and a colorful scarf. The lighting is dramatic and warm, like an old television studio. The character has a determined grin, emphasizing the competitive spirit of the game." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqv0jpPTmKICVjjk5lv6qXKXgr-5vP585kqvNOilMfDtQfOG9wPUgtK2G8qCkiw5z-2AbDTDk5rvgRVptuGVKyHk1FnMrOkkVwtx-QELAZGa3BrGcHvDNUJSSB96LssHUOkLyR3sBE_RGuL7oGU-rAoJ3nR3crTNtIycFAXcgkX2UR2x_FiGv4dVdwhOo8VWaRv1Vrde8gmQMHdJezDGPmp9_GXAXCX6ZEWy7y7RPSJKcY9BtnklQWO2Sk5SPLokublPWHzqFgwWGr"/>
+</div>
+<span class="font-medium">Lucky_Larry</span>
+</div>
+</td>
+<td class="px-4 py-5 text-center font-bold">985</td>
+<td class="px-4 py-5 text-center">9</td>
+<td class="px-4 py-5 rounded-r-2xl text-center">
+<div class="flex flex-col items-center">
+<span class="text-tertiary font-bold">28%</span>
+<div class="w-16 h-1.5 bg-surface-variant rounded-full mt-1">
+<div class="bg-tertiary h-full rounded-full" style="width: 28%"></div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-white/50 hover:bg-white transition-colors">
+<td class="px-4 py-5 rounded-l-2xl font-card-number text-2xl text-on-surface-variant/40">03</td>
+<td class="px-4 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-2 border-outline bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A cool digital art character with neon-tinted sunglasses reflecting a card table. The artistic style is a blend of 70s disco aesthetics and modern techwear. The colors are dominated by teal, secondary orange, and bright magenta." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwreBuurwsthrdTEa7IA-_E4Vj4zoSdXGg-61bFb1QLkLJmdPMku3wDcKmgdyACqY1bK2zOmA4HLsEwfh_zcg9hzZJBuruABky_soeNGyChuxZabomi_wY2CCK_J80goIE_KtePAp-hBQPhz8CMmqwWkEGhCf6XESgVje1qfnbVxpY4CUn8ZE1G0VUTQ9LboubozGT3yA-CMWpVee2ntdY8eGEjCvg2kTdH1QECW6nCinF65B8ZTPGY3CNjVV2hSKCZoPBYYStuzZn"/>
+</div>
+<span class="font-medium">The_Flipper</span>
+</div>
+</td>
+<td class="px-4 py-5 text-center font-bold">810</td>
+<td class="px-4 py-5 text-center">6</td>
+<td class="px-4 py-5 rounded-r-2xl text-center">
+<div class="flex flex-col items-center">
+<span class="text-tertiary font-bold">41%</span>
+<div class="w-16 h-1.5 bg-surface-variant rounded-full mt-1">
+<div class="bg-tertiary h-full rounded-full" style="width: 41%"></div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- History Graph Placeholder -->
+<div class="bg-primary p-8 rounded-3xl text-on-primary flex flex-col md:flex-row gap-8 items-center overflow-hidden relative">
+<div class="z-10 flex-grow">
+<h2 class="font-headline-lg text-3xl mb-2">Consistency Score</h2>
+<p class="text-on-primary/80 mb-6">Your luck is trending upward! You've stayed on 85% of risky hands this week.</p>
+<div class="flex items-end gap-2 h-32">
+<div class="w-8 bg-primary-fixed opacity-40 rounded-t-lg" style="height: 40%"></div>
+<div class="w-8 bg-primary-fixed opacity-50 rounded-t-lg" style="height: 60%"></div>
+<div class="w-8 bg-primary-fixed opacity-60 rounded-t-lg" style="height: 30%"></div>
+<div class="w-8 bg-primary-fixed opacity-70 rounded-t-lg" style="height: 80%"></div>
+<div class="w-8 bg-primary-fixed opacity-90 rounded-t-lg" style="height: 95%"></div>
+<div class="w-8 bg-primary-fixed rounded-t-lg" style="height: 70%"></div>
+</div>
+</div>
+<div class="w-full md:w-1/3 flex justify-center z-10">
+<div class="w-40 h-40 rounded-full border-8 border-primary-fixed/20 flex items-center justify-center relative">
+<div class="text-center">
+<span class="font-display-lg text-4xl block">A+</span>
+<span class="font-label-caps text-xs">GRADE</span>
+</div>
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-primary-fixed" cx="80" cy="80" fill="none" r="72" stroke="currentColor" stroke-dasharray="452.3" stroke-dashoffset="67.8" stroke-width="8"></circle>
+</svg>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</div>
+</div>
+<!-- Recent Hand Summary - 4 Columns -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-highest rounded-3xl p-6 shadow-xl flex flex-col h-full border-2 border-primary/10">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-lg text-2xl text-secondary">Recent Hand</h2>
+<span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full font-label-caps text-[10px]">ROUND 12</span>
+</div>
+<!-- Card List -->
+<div class="flex flex-col gap-4 overflow-y-auto max-h-[600px] pr-2">
+<!-- Card 1: Number -->
+<div class="relative group bg-white p-4 rounded-xl flex items-center gap-4 border-2 border-outline-variant hover:border-primary-container transition-all cursor-default">
+<div class="w-16 h-24 bg-primary-container/20 rounded-lg flex items-center justify-center border-2 border-primary-container overflow-hidden relative shadow-md group-hover:-rotate-3 transition-transform">
+<div class="card-notch card-notch-top"></div>
+<span class="font-card-number text-3xl text-on-primary-container">7</span>
+<div class="card-notch card-notch-bottom"></div>
+</div>
+<div>
+<h4 class="font-bold text-lg leading-tight">Seven</h4>
+<p class="text-sm text-on-surface-variant">Value: +7 Points</p>
+</div>
+<span class="ml-auto material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Card 2: Multiplier -->
+<div class="relative group bg-white p-4 rounded-xl flex items-center gap-4 border-2 border-outline-variant hover:border-secondary transition-all cursor-default">
+<div class="w-16 h-24 bg-secondary-container/20 rounded-lg flex items-center justify-center border-2 border-secondary overflow-hidden relative shadow-md group-hover:rotate-3 transition-transform">
+<div class="card-notch card-notch-top"></div>
+<span class="font-card-number text-3xl text-on-secondary-container">x2</span>
+<div class="card-notch card-notch-bottom"></div>
+</div>
+<div>
+<h4 class="font-bold text-lg leading-tight">Double</h4>
+<p class="text-sm text-on-surface-variant">2x Total Sum</p>
+</div>
+<span class="ml-auto material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<!-- Card 3: Flip Action -->
+<div class="relative group bg-white p-4 rounded-xl flex items-center gap-4 border-2 border-outline-variant hover:border-primary transition-all cursor-default">
+<div class="w-16 h-24 bg-primary/10 rounded-lg flex items-center justify-center border-2 border-primary overflow-hidden relative shadow-md group-hover:-rotate-2 transition-transform">
+<div class="card-notch card-notch-top"></div>
+<span class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: 'wght' 700;">style</span>
+<div class="card-notch card-notch-bottom"></div>
+</div>
+<div>
+<h4 class="font-bold text-lg leading-tight">Flip 3</h4>
+<p class="text-sm text-on-surface-variant">Instant Action</p>
+</div>
+<span class="ml-auto material-symbols-outlined text-primary">play_arrow</span>
+</div>
+<!-- Card 4: Bust Card (Red) -->
+<div class="relative group bg-tertiary/5 p-4 rounded-xl flex items-center gap-4 border-2 border-tertiary/20 hover:border-tertiary transition-all cursor-default opacity-60">
+<div class="w-16 h-24 bg-tertiary/20 rounded-lg flex items-center justify-center border-2 border-tertiary overflow-hidden relative shadow-md">
+<div class="card-notch card-notch-top"></div>
+<span class="font-card-number text-3xl text-tertiary">!</span>
+<div class="card-notch card-notch-bottom"></div>
+</div>
+<div>
+<h4 class="font-bold text-lg leading-tight text-tertiary">BUST</h4>
+<p class="text-sm text-on-surface-variant">Duplicate Card</p>
+</div>
+<span class="ml-auto material-symbols-outlined text-tertiary">error</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant flex justify-between items-end">
+<div>
+<span class="font-label-caps text-xs text-on-surface-variant block mb-1">TOTAL HAND VALUE</span>
+<span class="font-display-lg text-4xl text-primary">144</span>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-3 rounded-full font-label-caps text-label-caps shadow-[0_4px_0_#652a00] active:translate-y-1 active:shadow-none transition-all">
+                            REPLAY HAND
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar - JSON Driven (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 h-24 bg-surface-container-highest dark:bg-inverse-surface md:hidden rounded-t-xl shadow-[0_-4px_20px_rgba(0,0,0,0.15)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-2 hover:scale-110 transition-transform active:translate-y-1">
+<span class="material-symbols-outlined">style</span>
+<span class="font-label-caps text-[10px] mt-1">Flip Card</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-2 hover:scale-110 transition-transform active:translate-y-1">
+<span class="material-symbols-outlined">front_hand</span>
+<span class="font-label-caps text-[10px] mt-1">Stay</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary text-on-secondary rounded-full px-8 py-3 mb-2 shadow-[0_4px_0_#652a00] active:translate-y-1 active:shadow-none transition-all duration-75">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-caps text-[10px] mt-1">Special</span>
+</button>
+</nav>
+<script>
+        function switchTab(tab) {
+            const currentBtn = document.getElementById('tab-current');
+            const allTimeBtn = document.getElementById('tab-all-time');
+            const tableBody = document.getElementById('leaderboard-body');
+            
+            if (tab === 'current') {
+                currentBtn.classList.add('bg-secondary', 'text-on-secondary', 'shadow-md');
+                currentBtn.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant');
+                
+                allTimeBtn.classList.remove('bg-secondary', 'text-on-secondary', 'shadow-md');
+                allTimeBtn.classList.add('text-on-surface-variant', 'hover:bg-surface-variant');
+                
+                renderTableData([
+                    { rank: '01', name: 'Player One (You)', score: '1,240', wins: '14', bust: '12%', color: 'primary' },
+                    { rank: '02', name: 'Lucky_Larry', score: '985', wins: '9', bust: '28%', color: 'outline' },
+                    { rank: '03', name: 'The_Flipper', score: '810', wins: '6', bust: '41%', color: 'outline' }
+                ]);
+            } else {
+                allTimeBtn.classList.add('bg-secondary', 'text-on-secondary', 'shadow-md');
+                allTimeBtn.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant');
+                
+                currentBtn.classList.remove('bg-secondary', 'text-on-secondary', 'shadow-md');
+                currentBtn.classList.add('text-on-surface-variant', 'hover:bg-surface-variant');
+                
+                renderTableData([
+                    { rank: '01', name: 'Grandmaster_X', score: '45,820', wins: '412', bust: '8%', color: 'primary' },
+                    { rank: '02', name: 'Ace_High', score: '38,105', wins: '356', bust: '15%', color: 'outline' },
+                    { rank: '03', name: 'Player One (You)', score: '31,240', wins: '298', bust: '11%', color: 'primary' }
+                ]);
+            }
+        }
+
+        function renderTableData(data) {
+            const tableBody = document.getElementById('leaderboard-body');
+            tableBody.innerHTML = '';
+            
+            data.forEach((item, index) => {
+                const isUser = item.name.includes('(You)');
+                const row = document.createElement('tr');
+                row.className = `${isUser ? 'bg-primary-container/10' : 'bg-white/50'} hover:scale-[1.01] transition-transform`;
+                
+                row.innerHTML = `
+                    <td class="px-4 py-5 rounded-l-2xl font-card-number text-2xl ${isUser ? 'text-primary' : 'text-on-surface-variant/40'}">${item.rank}</td>
+                    <td class="px-4 py-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full border-2 border-${isUser ? 'primary' : 'outline'} bg-${isUser ? 'white' : 'surface-variant'} flex items-center justify-center font-bold text-primary">
+                                ${isUser ? 'P1' : '<span class="material-symbols-outlined">person</span>'}
+                            </div>
+                            <span class="${isUser ? 'font-bold text-lg' : 'font-medium'}">${item.name}</span>
+                        </div>
+                    </td>
+                    <td class="px-4 py-5 text-center font-bold ${isUser ? 'text-primary' : ''}">${item.score}</td>
+                    <td class="px-4 py-5 text-center">${item.wins}</td>
+                    <td class="px-4 py-5 rounded-r-2xl text-center">
+                        <div class="flex flex-col items-center">
+                            <span class="text-tertiary font-bold">${item.bust}</span>
+                            <div class="w-16 h-1.5 bg-surface-variant rounded-full mt-1">
+                                <div class="bg-tertiary h-full rounded-full" style="width: ${item.bust}"></div>
+                            </div>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+    </script>
+</body></html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flip 7 Deluxe - Digital Tabletop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .card-inner-border {
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+        }
+
+        .card-notch-top {
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: 12px;
+            background: #fefae7; /* surface */
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-top: 0;
+        }
+
+        .card-notch-bottom {
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: 12px;
+            background: #fefae7; /* surface */
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-bottom: 0;
+        }
+
+        .glass-overlay {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        @keyframes card-entry {
+            from { transform: translateY(30px) rotate(3deg); opacity: 0; }
+            to { transform: translateY(0) rotate(0deg); opacity: 1; }
+        }
+
+        .animate-card {
+            animation: card-entry 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+        }
+
+        .pressable-btn {
+            box-shadow: 0 4px 0 #652a00;
+            transition: all 0.1s ease;
+        }
+
+        .pressable-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #652a00;
+        }
+
+        /* Custom card style based on IMAGE_5 */
+        .game-card {
+            background: linear-gradient(135deg, #fefae7 0%, #f2eedb 100%);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border: 2px solid #3d4947;
+        }
+
+        .player-sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .player-sidebar::-webkit-scrollbar-thumb {
+            background: #bcc9c6;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#2eb5a7",
+                        "primary": "#006a61",
+                        "on-primary-fixed": "#00201d",
+                        "primary-fixed": "#7cf7e7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "background": "#fefae7",
+                        "on-surface": "#1d1c11",
+                        "on-primary-container": "#00413b",
+                        "on-primary-fixed-variant": "#005049",
+                        "inverse-on-surface": "#f5f1de",
+                        "tertiary-container": "#ff797a",
+                        "on-surface-variant": "#3d4947",
+                        "on-secondary-fixed-variant": "#773200",
+                        "on-secondary-container": "#652a00",
+                        "inverse-primary": "#5ddacb",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-secondary-fixed": "#331200",
+                        "on-tertiary-fixed": "#410007",
+                        "surface-variant": "#e7e3d0",
+                        "surface-container-highest": "#e7e3d0",
+                        "surface-tint": "#006a61",
+                        "outline": "#6c7a77",
+                        "secondary-fixed": "#ffdbca",
+                        "inverse-surface": "#323124",
+                        "secondary-container": "#fe8438",
+                        "surface-dim": "#dedac8",
+                        "secondary-fixed-dim": "#ffb68f",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f8f4e1",
+                        "surface-bright": "#fefae7",
+                        "on-tertiary-container": "#780015",
+                        "primary-fixed-dim": "#5ddacb",
+                        "surface": "#fefae7",
+                        "on-tertiary-fixed-variant": "#92001c",
+                        "tertiary": "#bb152c",
+                        "secondary": "#9c4400",
+                        "outline-variant": "#bcc9c6",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1d1c11",
+                        "tertiary-fixed": "#ffdad8",
+                        "surface-container-high": "#ece8d6",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f2eedb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Bricolage Grotesque"],
+                        "card-number": ["Bricolage Grotesque"],
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "headline-lg": ["Bricolage Grotesque"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "card-number": ["64px", { "lineHeight": "1", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-caps": ["14px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center px-6 h-16 w-full z-50 bg-primary shadow-md">
+<div class="flex items-center gap-4">
+<h1 class="font-display-lg text-surface tracking-tighter uppercase text-[24px]">Flip 7 Deluxe</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary-fixed font-bold border-b-2 border-primary-fixed pb-1 font-label-caps text-[12px]" href="#">Live Table</a>
+<a class="text-on-primary/80 font-medium hover:text-on-primary transition-colors font-label-caps text-[12px]" href="#">Rules</a>
+<div class="px-3 py-1 bg-on-primary/10 rounded-full text-on-primary/90 font-label-caps text-[11px] uppercase tracking-wider">Room: Alpha-9</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-primary p-2 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+</button>
+<button class="text-on-primary p-2 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar for Other Players -->
+<aside class="hidden lg:flex flex-col w-80 bg-surface-container-high border-r border-outline-variant overflow-y-auto player-sidebar">
+<div class="p-4 border-b border-outline-variant bg-surface-container">
+<h2 class="font-label-caps text-on-surface-variant text-[12px] uppercase tracking-widest">Players in Match (7)</h2>
+</div>
+<div class="p-2 space-y-2">
+<!-- Other Player 1 -->
+<div class="p-3 bg-surface rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-[10px] text-on-secondary-container font-bold">JD</div>
+<div>
+<p class="font-bold text-[13px]">Jane Doe</p>
+<p class="text-[10px] text-primary font-bold uppercase">SUM: 18</p>
+</div>
+</div>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">WAITING</span>
+</div>
+<div class="flex gap-1 overflow-x-auto pb-1">
+<div class="min-w-[24px] h-32 bg-white border border-outline rounded-sm flex items-center justify-center font-bold text-[10px]">3</div>
+<div class="min-w-[24px] h-32 bg-white border border-outline rounded-sm flex items-center justify-center font-bold text-[10px]">7</div>
+<div class="min-w-[24px] h-32 bg-white border border-outline rounded-sm flex items-center justify-center font-bold text-[10px]">8</div>
+</div>
+</div>
+<!-- Other Player 2 (Busted Example) -->
+<div class="p-3 bg-surface-container-low opacity-60 rounded-xl border border-outline-variant grayscale">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-[10px] text-on-tertiary-container font-bold">MK</div>
+<div>
+<p class="font-bold text-[13px]">Mike Ross</p>
+<p class="text-[10px] text-error font-bold uppercase">BUSTED</p>
+</div>
+</div>
+</div>
+<div class="flex gap-1">
+<div class="min-w-[24px] h-32 bg-white border border-error rounded-sm flex items-center justify-center font-bold text-[10px] text-error">4</div>
+<div class="min-w-[24px] h-32 bg-white border border-error rounded-sm flex items-center justify-center font-bold text-[10px] text-error">4</div>
+</div>
+</div>
+<!-- Repeated Players for Demo -->
+<div class="p-3 bg-surface rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-[10px] text-on-primary-container font-bold">SC</div>
+<div>
+<p class="font-bold text-[13px]">Sarah Connor</p>
+<p class="text-[10px] text-primary font-bold uppercase">SUM: 12</p>
+</div>
+</div>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">WAITING</span>
+</div>
+<div class="flex gap-1 overflow-x-auto">
+<div class="min-w-[24px] h-32 bg-white border border-outline rounded-sm flex items-center justify-center font-bold text-[10px]">12</div>
+</div>
+</div>
+<!-- More player slots would go here up to 10 -->
+</div>
+</aside>
+<!-- Main Game Table -->
+<main class="flex-1 relative bg-surface-container-low p-4 lg:p-8 flex flex-col items-center justify-center overflow-hidden">
+<!-- The Green Table -->
+<div class="w-full h-full max-w-5xl bg-primary rounded-[48px] shadow-2xl relative flex flex-col items-center border-[12px] border-primary-fixed/10">
+<!-- Active Player Status -->
+<div class="mt-8 flex flex-col items-center gap-2 z-10">
+<div class="flex items-center gap-4">
+<div class="px-6 py-2 bg-on-primary-fixed text-primary-fixed rounded-full font-label-caps text-[12px] border border-primary-fixed/20 shadow-lg flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span>
+                        ACTIVE TURN: <span class="text-white font-bold">YOU</span>
+</div>
+<div class="px-6 py-2 bg-secondary text-on-secondary rounded-full font-label-caps text-[12px] shadow-lg font-bold">
+                        SUM: <span id="current-sum">18</span>
+</div>
+</div>
+<div class="flex gap-3 mt-2">
+<div class="px-4 py-1 bg-surface-container-highest/20 text-surface rounded-full text-[10px] font-label-caps border border-surface/10">POOL: 450</div>
+<div class="px-4 py-1 bg-tertiary text-on-tertiary rounded-full text-[10px] font-label-caps">X3 MULTIPLIER</div>
+</div>
+</div>
+<!-- Flipped Cards Row (Active Player) -->
+<div class="flex-1 flex items-center justify-center w-full px-12 z-10">
+<div class="flex flex-wrap justify-center gap-4 md:gap-6" id="game-row">
+<!-- Card 1 -->
+<div class="game-card w-32 h-48 md:w-44 md:h-64 rounded-xl relative flex flex-col items-center justify-center animate-card">
+<div class="card-notch-top"></div>
+<div class="card-inner-border"></div>
+<span class="font-card-number text-card-number text-primary text-[56px] md:text-[84px]">2</span>
+<div class="mt-auto mb-4 w-full px-4 text-center">
+<div class="h-px bg-outline-variant w-full mb-2 opacity-50"></div>
+<p class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em] uppercase">Two</p>
+</div>
+<div class="card-notch-bottom"></div>
+</div>
+<!-- Card 2 -->
+<div class="game-card w-32 h-48 md:w-44 md:h-64 rounded-xl relative flex flex-col items-center justify-center animate-card" style="animation-delay: 0.1s;">
+<div class="card-notch-top"></div>
+<div class="card-inner-border"></div>
+<span class="font-card-number text-card-number text-secondary text-[56px] md:text-[84px]">5</span>
+<div class="mt-auto mb-4 w-full px-4 text-center">
+<div class="h-px bg-outline-variant w-full mb-2 opacity-50"></div>
+<p class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em] uppercase">Five</p>
+</div>
+<div class="card-notch-bottom"></div>
+</div>
+<!-- Card 3 -->
+<div class="game-card w-32 h-48 md:w-44 md:h-64 rounded-xl relative flex flex-col items-center justify-center animate-card" style="animation-delay: 0.2s;">
+<div class="card-notch-top"></div>
+<div class="card-inner-border"></div>
+<span class="font-card-number text-card-number text-tertiary text-[56px] md:text-[84px]">11</span>
+<div class="mt-auto mb-4 w-full px-4 text-center">
+<div class="h-px bg-outline-variant w-full mb-2 opacity-50"></div>
+<p class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em] uppercase">Eleven</p>
+</div>
+<div class="card-notch-bottom"></div>
+</div>
+</div>
+</div>
+<!-- Bust Overlay -->
+<div class="hidden absolute inset-0 glass-overlay rounded-[36px] flex flex-col items-center justify-center z-50 text-center px-6" id="bust-warning">
+<div class="bg-surface p-10 rounded-[32px] shadow-2xl border-4 border-error max-w-sm">
+<h2 class="font-display-lg text-error text-[64px] leading-tight mb-2">BUST!</h2>
+<p class="font-body-lg text-on-surface-variant mb-8">You flipped a duplicate number.</p>
+<button class="w-full bg-error text-on-error px-8 py-4 rounded-2xl font-label-caps text-[14px] pressable-btn uppercase font-bold" onclick="resetGame()">NEXT ROUND</button>
+</div>
+</div>
+</div>
+<!-- Mobile/Tablet Player Grid (Visible when sidebar hidden) -->
+<div class="lg:hidden w-full mt-4 flex gap-3 overflow-x-auto pb-2 px-2">
+<div class="flex flex-col items-center min-w-[64px]">
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxfXbWTv0tnWc-lDbxRRXh0YiNBuRLiV-OWz9gdVbRhkB6xTjcpGodrr9380FjAxNcoM18AiERRqfrfzBUL0xV3k-L2U5iH9h7qK0VUPrYB_hPPmPk8-ir0OP1aLDvAlq55sCBstWzK4ysNUwhgsj_4BRWGTHbwmb1srZqZI1_3MV4deU2Z1614V0yZGWm76XTe6Z8LEOBruPXtlOhjMxzO0wD3B1wRHe99zexAIZb3sLF8CcKm10xmhJxabyIAhCdfuR6bv5pTdv4"/>
+</div>
+<span class="text-[10px] font-bold mt-1">P1 (18)</span>
+</div>
+<!-- ... up to 10 -->
+</div>
+</main>
+</div>
+<!-- Controls Footer -->
+<footer class="bg-surface-container-highest border-t border-outline-variant h-24 flex items-center px-6 lg:px-12 z-[60]">
+<div class="w-full max-w-7xl mx-auto flex items-center justify-between">
+<!-- My Info -->
+<div class="hidden sm:flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxfXbWTv0tnWc-lDbxRRXh0YiNBuRLiV-OWz9gdVbRhkB6xTjcpGodrr9380FjAxNcoM18AiERRqfrfzBUL0xV3k-L2U5iH9h7qK0VUPrYB_hPPmPk8-ir0OP1aLDvAlq55sCBstWzK4ysNUwhgsj_4BRWGTHbwmb1srZqZI1_3MV4deU2Z1614V0yZGWm76XTe6Z8LEOBruPXtlOhjMxzO0wD3B1wRHe99zexAIZb3sLF8CcKm10xmhJxabyIAhCdfuR6bv5pTdv4"/>
+</div>
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase font-bold">Player One</p>
+<p class="font-headline-lg text-[20px] text-primary">1,240 <span class="text-[12px] text-on-surface-variant font-normal">PTS</span></p>
+</div>
+</div>
+<!-- Main Actions -->
+<div class="flex-1 flex justify-center gap-4 lg:gap-8">
+<button class="bg-primary-container text-on-primary-container px-6 md:px-12 py-4 rounded-2xl font-label-caps text-[16px] md:text-[18px] pressable-btn uppercase flex items-center gap-3 font-bold" onclick="flipCard()">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+                Flip Card
+            </button>
+<button class="bg-secondary text-on-secondary px-6 md:px-12 py-4 rounded-2xl font-label-caps text-[16px] md:text-[18px] pressable-btn uppercase flex items-center gap-3 font-bold">
+<span class="material-symbols-outlined" data-icon="front_hand">front_hand</span>
+                Stay
+            </button>
+</div>
+<!-- Power Up Slot -->
+<div class="hidden md:flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl border-2 border-dashed border-outline flex items-center justify-center group cursor-pointer hover:bg-surface-variant transition-colors relative">
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="auto_awesome">auto_awesome</span>
+<div class="absolute -top-2 -right-2 w-5 h-5 bg-tertiary text-on-tertiary text-[10px] flex items-center justify-center rounded-full font-bold">1</div>
+</div>
+<div class="w-32 leading-tight">
+<p class="font-label-caps text-[10px] text-on-surface-variant font-bold uppercase">Active Special</p>
+<p class="text-[11px] font-bold text-primary">SECOND CHANCE</p>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    let currentNumbers = [2, 5, 11];
+    const cardContainer = document.getElementById('game-row');
+    const bustWarning = document.getElementById('bust-warning');
+    const sumDisplay = document.getElementById('current-sum');
+
+    function updateSum() {
+        const total = currentNumbers.reduce((a, b) => a + b, 0);
+        sumDisplay.textContent = total;
+    }
+
+    function flipCard() {
+        const nextNum = Math.floor(Math.random() * 12) + 1;
+        const colorClasses = ['text-primary', 'text-secondary', 'text-tertiary', 'text-primary-container'];
+        const randomColor = colorClasses[Math.floor(Math.random() * colorClasses.length)];
+
+        const cardHtml = `
+            <div class="game-card w-32 h-48 md:w-44 md:h-64 rounded-xl relative flex flex-col items-center justify-center animate-card">
+                <div class="card-notch-top"></div>
+                <div class="card-inner-border"></div>
+                <span class="font-card-number text-card-number ${randomColor} text-[56px] md:text-[84px]">${nextNum}</span>
+                <div class="mt-auto mb-4 w-full px-4 text-center">
+                    <div class="h-px bg-outline-variant w-full mb-2 opacity-50"></div>
+                    <p class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em] uppercase">${numberToText(nextNum)}</p>
+                </div>
+                <div class="card-notch-bottom"></div>
+            </div>
+        `;
+
+        if (currentNumbers.includes(nextNum)) {
+            bustWarning.classList.remove('hidden');
+        } else {
+            currentNumbers.push(nextNum);
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = cardHtml;
+            cardContainer.appendChild(tempDiv.firstElementChild);
+            updateSum();
+        }
+    }
+
+    function numberToText(n) {
+        const words = ["ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "ELEVEN", "TWELVE"];
+        return words[n] || n.toString();
+    }
+
+    function resetGame() {
+        currentNumbers = [];
+        cardContainer.innerHTML = '';
+        bustWarning.classList.add('hidden');
+        // Start with 2 random cards
+        setTimeout(() => {
+            flipCard();
+            flipCard();
+        }, 100);
+    }
+
+    // Initial sum calculation
+    updateSum();
+</script>
+</body></html>
